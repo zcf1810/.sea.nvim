@@ -192,6 +192,35 @@ Each figure may display with different colorscheme.
 ## Markdown & Vimwiki
 ![Markdown & Vimwiki](./pic/markdown.png)
 
+### Markdown 预览
+
+| 键位 | 作用 |
+|------|------|
+| `<leader>mp` | `:MarkdownPreviewToggle` —— 浏览器预览，服务在 `127.0.0.1:8888`，页面地址 `/page/<bufnr>`，编辑时实时同步（socket.io） |
+| `<leader>mt` | `:Glow` —— 终端内预览（需要外部 `glow` 二进制，本机在 `~/.local/bin/glow`） |
+
+预览样式走 `lua/util/markdown.css`（粉红标题那套）。端口固定 8888，被占时改 `g:mkdp_port`。
+
+**坑：`<leader>mp` 按了没反应，日志里有 `Error: Cannot find module 'tslib'`**
+
+`markdown-preview.nvim` 的服务端在 `app/`，插件本身只带源码不带 `node_modules`；
+lazy 的 `build = mkdp#util#install()` 拉的是预编译产物，不会装 node 依赖。缺依赖时 node 起不来，
+nvim 侧静默失败（没有报错弹窗）。修法：
+
+```bash
+cd ~/.local/share/nvim/lazy/markdown-preview.nvim/app
+npm install --registry=https://registry.npmmirror.com   # 国内直连 registry 极慢
+```
+
+验证（不要只看有没有报错）：
+
+```bash
+# nvim 里打开 md 后按 <leader>mp，然后：
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8888/page/1   # 期望 200
+```
+
+`/page/1` 返回的是 HTML 外壳（内容走 socket.io 推），所以正文要**在浏览器里看**才算验证过。
+
 ## Project TODO
 ![Project TODO](./pic/project_todo.png)
 

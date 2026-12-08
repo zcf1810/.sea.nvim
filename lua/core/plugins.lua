@@ -74,6 +74,7 @@ if vim.g.feature_groups["enhance"] == true then
         ["session"] = { enabled = true },
         ["session_auto"] = { enabled = true },
         ["hlslens"] = { enabled = true },
+        ["illuminate"] = { enabled = true }, -- 光标词 + 全文同名引用高亮
         ["todo_comments"] = { enabled = true },
         ["zen_mode"] = { enabled = true },
         ["firenvim"] = { enabled = false },       -- TODO:嵌入nvim到chrome，比较鸡肋

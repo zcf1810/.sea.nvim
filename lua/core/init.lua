@@ -21,6 +21,7 @@ require("hack").setup({ pomodoro = { dir_path = vim.g.HOME_PATH .. "/org/pomodor
 require("core.plugins").create_mapping()
 require("hack").create_mapping()
 require("core.mapping").setup()
+require("core.manual").setup()
 require("configure." .. vim.g.colorscheme).setup(vim.g.style)
 if vim.g.neovide then
     require("core.gui").setup()

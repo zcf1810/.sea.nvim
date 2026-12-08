@@ -2,7 +2,7 @@
 
 > 由 `tools/gen-keys.py` 从源码直接解析生成，**别手改**；改完配置重跑即可。
 
-> 共 317 条注册映射，49 个前缀分组。
+> 共 322 条注册映射，50 个前缀分组。
 
 
 ## 怎么快速查
@@ -19,6 +19,7 @@
 - `;` — 1 条
 - `;<` — 2 条
 - `;=` — 3 条
+- `;?` — 1 条
 - `;a` — 22 条
 - `;b` — 11 条
 - `;c` — 10 条
@@ -42,12 +43,12 @@
 - `;w` — 13 条
 - `;x` — 1 条
 - `;y` — 1 条
-- `<` — 47 条
+- `<` — 50 条
 - `>` — 1 条
 - `[` — 1 条
 - `]` — 1 条
 - `c` — 5 条
-- `g` — 15 条
+- `g` — 16 条
 - `K` — 1 条
 - `k` — 2 条
 - `Q` — 1 条
@@ -109,6 +110,13 @@
 | `;=` | n | Do Format | `lua/configure/coc.lua` |
 | `;=` | v | Do Format Selected | `lua/configure/coc.lua` |
 | `;=` | vxn | Auto Format | `lua/configure/formatter.lua` |
+
+
+## 前缀 `;?`
+
+| 键位 | 模式 | 说明 | 来源 |
+|------|------|------|------|
+| `;?` | n | Open Manual | `lua/core/manual.lua` |
 
 
 ## 前缀 `;a`
@@ -508,6 +516,9 @@
 | `<F7>` | n | Advanced Break | `lua/configure/dap_ui.lua` |
 | `<F8>` | n | Cond Break | `lua/configure/dap_ui.lua` |
 | `<F9>` | n | Toggle Break | `lua/configure/dap_ui.lua` |
+| `<Leader>=` | n | [lsp] format | `lua/configure/prettier.lua` |
+| `<Leader>=` | x | [lsp] format | `lua/configure/prettier.lua` |
+| `<leader>le` | n | Diagnostic float (current line) | `lua/configure/lsp_config/default_setting.lua` |
 | `<S-Enter>` | ni | ChatGPT | `lua/configure/chatgpt.lua` |
 | `<space><enter>` | n | No Search Highlight | `lua/core/mapping.lua` |
 
@@ -556,6 +567,7 @@
 | `gF` | n | Goto File | `lua/configure/navigator.lua` |
 | `gG` | n | Glance Definitions | `lua/configure/glance.lua` |
 | `gi` | n | Goto Implementation ⚠ 同键位还注册了：Goto Implementation（lua/configure/lsp_config/init.lua） | `lua/configure/coc.lua` |
+| `gl` | n | Diagnostic float (current line) | `lua/configure/lsp_config/default_setting.lua` |
 | `gM` | n | Glance Implementations | `lua/configure/glance.lua` |
 | `gp` | n | Lsp Peek Definition | `lua/configure/navigator.lua` |
 | `gr` | n | Goto References ⚠ 同键位还注册了：Goto References（lua/configure/lsp_config/init.lua） | `lua/configure/coc.lua` |

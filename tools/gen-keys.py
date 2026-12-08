@@ -80,6 +80,18 @@ def parse_block(block):
     }
 
 
+def parse_keymap_set(text):
+    """抽 `vim.keymap.set(mode, lhs, ..., { desc = "..." })`。
+    用切片而不是正则追平括号：handler 里常有嵌套括号，正则很容易失配。"""
+    out = []
+    for m in re.finditer(r"vim\.keymap\.set\(\s*[\"']([\w]+)[\"']\s*,\s*[\"']([^\"']+)[\"']", text):
+        chunk = text[m.end():m.end() + 400]
+        d = re.search(r"desc\s*=\s*[\"']([^\"']+)[\"']", chunk)
+        if d:
+            out.append((m.group(2), m.group(1), d.group(1)))
+    return out
+
+
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "KEYS.md")
     records = []
@@ -92,13 +104,16 @@ def main():
             rel = os.path.relpath(path, ROOT)
             with open(path, encoding="utf-8", errors="ignore") as f:
                 text = f.read()
-            if "register(" not in text:
+            if "register(" not in text and "vim.keymap.set" not in text:
                 continue
             for block in find_blocks(text):
                 rec = parse_block(block)
                 if rec:
                     rec["src"] = rel
                     records.append(rec)
+            for keys, mode, desc in parse_keymap_set(text):
+                records.append({"keys": keys, "desc": desc, "mode": mode,
+                                "action": "", "src": rel})
 
     dedup, seen = [], {}
     for r in records:

@@ -1,2 +1,5 @@
 lua/core/local.lua
 lazy-lock.json
+# npm provider 自动生成的空壳（package.json 只有 {}，lock 里 packages 为空），不入库
+package.json
+package-lock.json

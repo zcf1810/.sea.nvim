@@ -7,18 +7,19 @@
 local M = {}
 
 local function manual_path()
-    -- 优先用「本模块所在的配置根」：vim.g.CONFIG 指向的是 ~/.sea.nvim（另一份离线副本），
-    -- 而实际被加载的是 ~/.config/nvim，两者不是同一个仓库。
-    local src = debug.getinfo(1, "S").source:sub(2)          -- .../lua/core/manual.lua
-    local root = src:match("^(.*)/lua/core/manual%.lua$")
+    -- 配置根以 init.lua 里校正过的 vim.g.CONFIG 为准（它按本文件所在仓库推导）；
+    -- 兜底用 stdpath("config")，再兜底用本模块自身位置。
+    local root = (type(vim.g.CONFIG) == "string" and vim.g.CONFIG ~= "") and vim.g.CONFIG or nil
     if root and vim.fn.filereadable(root .. "/MANUAL.md") == 1 then
         return root .. "/MANUAL.md"
     end
-    local cfg = vim.fn.stdpath("config")
-    if vim.fn.filereadable(cfg .. "/MANUAL.md") == 1 then
-        return cfg .. "/MANUAL.md"
+    local src = debug.getinfo(1, "S").source:sub(2)
+    local mod_root = src:match("^(.*)/lua/core/manual%.lua$")
+    if mod_root and vim.fn.filereadable(mod_root .. "/MANUAL.md") == 1 then
+        return mod_root .. "/MANUAL.md"
     end
-    return (root or cfg) .. "/MANUAL.md"
+    local cfg = vim.fn.stdpath("config")
+    return cfg .. "/MANUAL.md"
 end
 
 -- 目录行 → 目标标题

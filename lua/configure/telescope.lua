@@ -282,7 +282,7 @@ plugin.mapping = function()
     mappings.register({
         mode = "n",
         key = { "<leader>", "f", "d" },
-        action = "<cmd>lua require 'telescope.builtin'.find_files{ cwd = vim.g.HOME_PATH .. '/.sea.nvim'}<cr>",
+        action = "<cmd>lua require 'telescope.builtin'.find_files{ cwd = vim.g.CONFIG}<cr>",
         short_desc = "Open Dotfiles                  ",
         silent = true,
         noremap = true,

@@ -77,7 +77,7 @@ plugin.core = {
                     {
                         icon = "  ",
                         desc = "Open Personal Dotfiles                  ",
-                        action = "lua require 'telescope.builtin'.find_files{ cwd = vim.g.HOME_PATH .. '/.sea.nvim'}",
+                        action = "lua require 'telescope.builtin'.find_files{ cwd = vim.g.CONFIG}",
                         key = "LEADER f d",
                         icon_hl = "Title",
                         desc_hl = "String",

@@ -37,6 +37,12 @@
 
 ## Install
 
+> 配置根只有一个：`init.lua` 按自身所在目录推导 `vim.g.CONFIG`（一般就是 `~/.config/nvim`）。
+> 早年 `install.sh` 会另装一份到 `~/.sea.nvim` 并在 init.lua 里写死路径，两份不同步时
+> lazy 的 lockfile、`sql-formatter.json`、`chatgpt-prompts.csv`、markdown 预览 CSS 会从旧副本读，
+> 表现为「配置改了没效果」。2026-12 已合并，`~/.sea.nvim` 不再参与加载。
+> 另注意 `vim.g` 会被 shada 持久化，旧值可能在 init.lua 之后覆盖回来 —— init.lua 里有一次性校正。
+
 1. Install `Neovim` >=0.9, `git` >= 2.32
 
 2. Install `pynvim` and `debugpy`(optional)

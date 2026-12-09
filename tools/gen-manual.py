@@ -88,7 +88,7 @@ SECTIONS = [
     ]),
     ("Markdown 与笔记", "写文档、写笔记、预览。", [
         ("markdown", "Markdown 基础支持：折叠、隐藏语法符号、目录、勾选框", ["`;mp` 浏览器预览（见下条）", "`ge` 跟随链接", "`:GenTocGFM` 生成目录"]),
-        ("markdown_preview", "浏览器实时预览（markdown-preview.nvim）", ["`;mp` 开/关，服务在 `127.0.0.1:8888/page/<bufnr>`", "样式取自 `lua/util/markdown.css`"]),
+        ("markdown_preview", "浏览器实时预览（markdown-preview.nvim）", ["`;mp` 开/关，端口固定 `127.0.0.1:8888`，页面 `/page/<bufnr>`", "按完会弹一行提示给出 URL；浏览器没自动弹就手动打开", "非 markdown buffer 上按会直接提示「预览不生效」", "样式取自 `lua/util/markdown.css`"]),
         ("glow", "终端内预览（需要外部 `glow` 二进制）", ["`;mt` 在浮窗里渲染当前文件"]),
         ("markdown_code_edit", "在 markdown 代码块里按语言另开 buffer 编辑", ["光标进代码块按 `;ce`"]),
         ("table_mode", "表格自动对齐", ["`;tm` 开关表格模式", "`;tfe` 求值表格里的公式"]),
